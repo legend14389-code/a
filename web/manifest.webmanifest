@@ -1,0 +1,19 @@
+{
+  "name": "Xbox 360 Phone Pad",
+  "short_name": "Xbox Pad",
+  "description": "Телефон как геймпад Xbox 360 для компьютера",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0e11",
+  "theme_color": "#0b0e11",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

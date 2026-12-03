@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Xbox Phone Pad</string>
+    <string name="logo">XBOX 360</string>
+    <string name="setup_title">Телефон как геймпад</string>
+    <string name="setup_subtitle">Запустите сервер на ПК, подключите телефон к той же Wi‑Fi сети и введите адрес компьютера.</string>
+    <string name="label_host">Адрес компьютера</string>
+    <string name="host_hint">192.168.1.10:8080</string>
+    <string name="label_token">Код доступа (если есть)</string>
+    <string name="token_hint">из ссылки ?token=…</string>
+    <string name="connect">Подключиться</string>
+    <string name="scan">Сканировать QR-код</string>
+    <string name="scan_prompt">Наведите камеру на QR-код в окне сервера</string>
+    <string name="disconnect_title">Отключиться?</string>
+    <string name="disconnect_message">Пульт перестанет управлять ПК. Подключиться снова можно на экране подключения.</string>
+    <string name="disconnect_action">Отключиться</string>
+    <string name="cancel">Отмена</string>
+    <string name="setup_hint">Адрес и QR‑код показывает сервер при запуске.\nПроверка на ПК: Win+R → joy.cpl.</string>
+    <string name="error_host">Введите адрес вида 192.168.1.10:8080</string>
+    <string name="error_open">Не удалось открыть пульт. Проверьте, что сервер запущен, адрес верный, Wi‑Fi и брандмауэр Windows.</string>
+    <string name="error_http">Сервер ответил ошибкой %1$d.</string>
+</resources>

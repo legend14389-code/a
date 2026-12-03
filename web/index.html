@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Xbox 360 Phone Pad</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <section id="connect-screen" class="screen connect-screen">
+    <div class="connect-card">
+      <div class="logo" aria-hidden="true">XBOX<span>360</span></div>
+      <h1>Телефон → геймпад</h1>
+      <p class="lead">Введите адрес компьютера из окна сервера. Телефон и ПК должны быть в одной Wi‑Fi сети.</p>
+
+      <label class="field-label" for="host">Адрес компьютера</label>
+      <input id="host" class="text-input" type="text" inputmode="url" autocomplete="off"
+             autocapitalize="off" spellcheck="false" placeholder="192.168.1.10:8080">
+
+      <label class="field-label spaced" for="token-input">Код доступа <span class="optional">если есть</span></label>
+      <input id="token-input" class="text-input" type="text" autocomplete="off"
+             autocapitalize="off" spellcheck="false" placeholder="из ссылки ?token=…">
+
+      <button id="connect-btn" class="primary-btn" type="button">Подключиться</button>
+      <p id="connect-error" class="error-text" role="alert"></p>
+
+      <details class="help">
+        <summary>Не подключается?</summary>
+        <ul>
+          <li>Телефон и компьютер должны быть в одной Wi‑Fi сети.</li>
+          <li>Разрешите Python в брандмауэре Windows (частная сеть).</li>
+          <li>Откройте адрес целиком, вместе с <code>?token=…</code>.</li>
+          <li>Проверьте, что сервер запущен и порт не занят.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen game-screen hidden">
+    <header class="hud">
+      <div class="hud-left">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text" class="status-text">Подключение…</span>
+      </div>
+      <div class="hud-right">
+        <span id="ping" class="ping">— мс</span>
+        <button id="disconnect-btn" class="ghost-btn" type="button">Выйти</button>
+      </div>
+    </header>
+
+    <main class="pad">
+      <div class="shoulders">
+        <button class="shoulder" data-button="lb" type="button">LB</button>
+        <div class="system">
+          <button class="system-btn" data-button="back" type="button">BACK</button>
+          <button class="system-btn guide" data-button="guide" type="button" aria-label="Guide">✕</button>
+          <button class="system-btn" data-button="start" type="button">START</button>
+        </div>
+        <button class="shoulder" data-button="rb" type="button">RB</button>
+      </div>
+
+      <div class="triggers">
+        <div class="trigger" data-trigger="lt">
+          <div class="trigger-fill"></div>
+          <span class="trigger-label">LT</span>
+        </div>
+        <div class="trigger-hint">Потяните вниз<br>для частичного нажатия</div>
+        <div class="trigger" data-trigger="rt">
+          <div class="trigger-fill"></div>
+          <span class="trigger-label">RT</span>
+        </div>
+      </div>
+
+      <div class="main-row">
+        <div class="cluster left">
+          <div class="stick-group">
+            <div class="stick" data-stick="left">
+              <div class="stick-base">
+                <div class="stick-ring"></div>
+                <div class="stick-knob"></div>
+              </div>
+            </div>
+            <button class="stick-caption" data-button="ls" type="button">L3</button>
+          </div>
+
+          <div class="dpad">
+            <button class="dpad-btn up" data-button="du" type="button" aria-label="Вверх">▲</button>
+            <button class="dpad-btn left" data-button="dl" type="button" aria-label="Влево">◀</button>
+            <div class="dpad-center"></div>
+            <button class="dpad-btn right" data-button="dr" type="button" aria-label="Вправо">▶</button>
+            <button class="dpad-btn down" data-button="dd" type="button" aria-label="Вниз">▼</button>
+          </div>
+        </div>
+
+        <div class="cluster right">
+          <div class="face-pad">
+            <button class="face y" data-button="y" type="button">Y</button>
+            <button class="face x" data-button="x" type="button">X</button>
+            <button class="face b" data-button="b" type="button">B</button>
+            <button class="face a" data-button="a" type="button">A</button>
+          </div>
+
+          <div class="stick-group">
+            <div class="stick" data-stick="right">
+              <div class="stick-base">
+                <div class="stick-ring"></div>
+                <div class="stick-knob"></div>
+              </div>
+            </div>
+            <button class="stick-caption" data-button="rs" type="button">R3</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="/controller.js"></script>
+</body>
+</html>
